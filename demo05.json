@@ -1,0 +1,994 @@
+{
+  "categories": [
+    {
+      "name": "装备专业主干课程",
+      "color": "#1a2980"
+    },
+    {
+      "name": "装备岗位",
+      "color": "#ff6b6b"
+    },
+    {
+      "name": "综合基础",
+      "color": "#4ecdc4"
+    },
+    {
+      "name": "特色装备",
+      "color": "#95e1d3"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "main_subject",
+      "name": "装备专业\n主干课程",
+      "category": 0,
+      "x": 0,
+      "y": 0,
+      "symbolSize": 80
+    },
+    {
+      "id": "post_core_module",
+      "name": "装备岗位",
+      "category": 1,
+      "x": -350,
+      "y": -100,
+      "symbolSize": 60
+
+    },
+    {
+      "id": "major_base_module",
+      "name": "综合基础",
+      "category": 2,
+      "x": -400,
+      "y": 50,
+      "symbolSize": 55
+
+    },
+    {
+      "id": "major_bg_module",
+      "name": "特色装备",
+      "category": 3,
+      "x": -350,
+      "y": 200,
+      "symbolSize": 55
+
+    },
+    {
+      "id": "post_core_1",
+      "name": "军事装备学概论",
+      "category": 1,
+      "x": -550,
+      "y": -180,
+      "symbolSize": 35
+
+    },
+    {
+      "id": "post_core_2",
+      "name": "装备可靠性工程",
+      "category": 1,
+      "x": -600,
+      "y": -100,
+      "symbolSize": 32
+
+    },
+    {
+      "id": "post_core_3",
+      "name": "武警分队执勤",
+      "category": 1,
+      "x": -550,
+      "y": -20,
+      "symbolSize": 35
+
+    },
+    {
+      "id": "post_core_4",
+      "name": "武警分队处突与反恐怖",
+      "category": 1,
+      "x": -600,
+      "y": 60,
+      "symbolSize": 35
+
+    },
+    {
+      "id": "post_core_5",
+      "name": "武警分队军事训练",
+      "category": 1,
+      "x": -550,
+      "y": 140,
+      "symbolSize": 32
+
+    },
+    {
+      "id": "post_core_6",
+      "name": "武警基层管理",
+      "category": 1,
+      "x": -600,
+      "y": 220,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "post_core_7",
+      "name": "武警装备保障",
+      "category": 1,
+      "x": -550,
+      "y": 300,
+      "symbolSize": 32
+
+    },
+    {
+      "id": "post_core_8",
+      "name": "武警装备管理",
+      "category": 1,
+      "x": -600,
+      "y": 380,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "post_core_9",
+      "name": "装备参谋业务",
+      "category": 1,
+      "x": -550,
+      "y": 460,
+      "symbolSize": 28
+
+    },
+    {
+      "id": "post_core_10",
+      "name": "装备维修工程",
+      "category": 1,
+      "x": -600,
+      "y": 540,
+      "symbolSize": 32
+
+    },
+    {
+      "id": "post_core_11",
+      "name": "装备退役报废与处置",
+      "category": 1,
+      "x": -550,
+      "y": 620,
+      "symbolSize": 28
+
+    },
+    {
+      "id": "post_core_12",
+      "name": "军民融合装备保障",
+      "category": 1,
+      "x": -600,
+      "y": 700,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "major_base_1",
+      "name": "工程机械基础",
+      "category": 2,
+      "x": -650,
+      "y": 0,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "major_base_2",
+      "name": "管理学原理",
+      "category": 2,
+      "x": -700,
+      "y": 70,
+      "symbolSize": 28
+
+    },
+    {
+      "id": "major_base_3",
+      "name": "系统工程",
+      "category": 2,
+      "x": -650,
+      "y": 140,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "major_base_4",
+      "name": "军事运筹学",
+      "category": 2,
+      "x": -700,
+      "y": 210,
+      "symbolSize": 32
+
+    },
+    {
+      "id": "major_base_5",
+      "name": "军事物流学",
+      "category": 2,
+      "x": -650,
+      "y": 280,
+      "symbolSize": 28
+
+    },
+    {
+      "id": "major_base_6",
+      "name": "声光技术",
+      "category": 2,
+      "x": -700,
+      "y": 350,
+      "symbolSize": 26
+
+    },
+    {
+      "id": "major_base_7",
+      "name": "现代机电传动与控制",
+      "category": 2,
+      "x": -650,
+      "y": 420,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "major_bg_1",
+      "name": "非致命武器构造原理与使用",
+      "category": 3,
+      "x": -650,
+      "y": 500,
+      "symbolSize": 28
+
+    },
+    {
+      "id": "major_bg_2",
+      "name": "武警法",
+      "category": 3,
+      "x": -700,
+      "y": 570,
+      "symbolSize": 26
+
+    },
+    {
+      "id": "major_bg_3",
+      "name": "武警信息化建设与应用",
+      "category": 3,
+      "x": -650,
+      "y": 640,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "major_bg_4",
+      "name": "轻武器射效校正",
+      "category": 3,
+      "x": -700,
+      "y": 710,
+      "symbolSize": 26
+
+    },
+    {
+      "id": "major_bg_5",
+      "name": "弹药结构与应用",
+      "category": 3,
+      "x": -650,
+      "y": 780,
+      "symbolSize": 28
+
+    },
+    {
+      "id": "major_bg_6",
+      "name": "轻武器原理与使用",
+      "category": 3,
+      "x": -700,
+      "y": 850,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "major_bg_7",
+      "name": "武警特种装备原理与使用",
+      "category": 3,
+      "x": -650,
+      "y": 920,
+      "symbolSize": 32
+
+    },
+    {
+      "id": "military_base_1",
+      "name": "军事历史与武警部队概述",
+      "category": 4,
+      "x": 550,
+      "y": -250,
+      "symbolSize": 28
+
+    },
+    {
+      "id": "military_base_2",
+      "name": "军事思想与战略",
+      "category": 4,
+      "x": 600,
+      "y": -200,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "military_base_3",
+      "name": "联合作战基础知识",
+      "category": 4,
+      "x": 550,
+      "y": -150,
+      "symbolSize": 28
+
+    },
+    {
+      "id": "military_base_4",
+      "name": "共同条令",
+      "category": 4,
+      "x": 600,
+      "y": -100,
+      "symbolSize": 24
+
+    },
+    {
+      "id": "military_base_5",
+      "name": "轻武器操作",
+      "category": 4,
+      "x": 550,
+      "y": -50,
+      "symbolSize": 26
+
+    },
+    {
+      "id": "military_base_6",
+      "name": "战备与战术",
+      "category": 4,
+      "x": 600,
+      "y": 0,
+      "symbolSize": 30
+
+    },
+    {
+      "id": "military_base_7",
+      "name": "军事地形学",
+      "category": 4,
+      "x": 550,
+      "y": 50,
+      "symbolSize": 26
+
+    },
+    {
+      "id": "military_base_8",
+      "name": "擒敌术",
+      "category": 4,
+      "x": 600,
+      "y": 100,
+      "symbolSize": 24
+
+    }
+  ],
+  "links": [
+    {
+      "source": "main_subject",
+      "target": "post_core_module",
+      "value": 5,
+      "label": "包含"
+    },
+    {
+      "source": "main_subject",
+      "target": "major_base_module",
+      "value": 5,
+      "label": "包含"
+    },
+    {
+      "source": "main_subject",
+      "target": "major_bg_module",
+      "value": 5,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_1",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_2",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_3",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_4",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_5",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_6",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_7",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_8",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_9",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_10",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_11",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "post_core_module",
+      "target": "post_core_12",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_base_module",
+      "target": "major_base_1",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_base_module",
+      "target": "major_base_2",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_base_module",
+      "target": "major_base_3",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_base_module",
+      "target": "major_base_4",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_base_module",
+      "target": "major_base_5",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_base_module",
+      "target": "major_base_6",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_base_module",
+      "target": "major_base_7",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_bg_module",
+      "target": "major_bg_1",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_bg_module",
+      "target": "major_bg_2",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_bg_module",
+      "target": "major_bg_3",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_bg_module",
+      "target": "major_bg_4",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_bg_module",
+      "target": "major_bg_5",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_bg_module",
+      "target": "major_bg_6",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "major_bg_module",
+      "target": "major_bg_7",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "military_base_1",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "military_base_2",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "military_base_3",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "military_base_4",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "military_base_5",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "military_base_6",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "military_base_7",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "military_base_8",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "political_module",
+      "target": "political_1",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "political_module",
+      "target": "political_2",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "political_module",
+      "target": "political_3",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "political_module",
+      "target": "political_4",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "political_module",
+      "target": "political_5",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "science_module",
+      "target": "science_1",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "science_module",
+      "target": "science_2",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "science_module",
+      "target": "science_3",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "science_module",
+      "target": "science_4",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "science_module",
+      "target": "science_5",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "science_module",
+      "target": "science_6",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "science_module",
+      "target": "science_7",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "science_module",
+      "target": "science_8",
+      "value": 4,
+      "label": "包含"
+    },
+    {
+      "source": "military_base_module",
+      "target": "post_core_module",
+      "value": 4,
+      "label": "支撑"
+    },
+    {
+      "source": "political_module",
+      "target": "post_core_module",
+      "value": 4,
+      "label": "支撑"
+    },
+    {
+      "source": "science_module",
+      "target": "major_base_module",
+      "value": 4,
+      "label": "支撑"
+    },
+    {
+      "source": "science_module",
+      "target": "major_bg_module",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "major_base_1",
+      "target": "post_core_1",
+      "value": 3,
+      "label": "基础支撑"
+    },
+    {
+      "source": "major_base_1",
+      "target": "post_core_10",
+      "value": 3,
+      "label": "基础支撑"
+    },
+    {
+      "source": "major_base_2",
+      "target": "post_core_6",
+      "value": 3,
+      "label": "管理支撑"
+    },
+    {
+      "source": "major_base_2",
+      "target": "post_core_8",
+      "value": 2,
+      "label": "管理支撑"
+    },
+    {
+      "source": "major_base_3",
+      "target": "post_core_2",
+      "value": 3,
+      "label": "系统支撑"
+    },
+    {
+      "source": "major_base_4",
+      "target": "post_core_3",
+      "value": 2,
+      "label": "运筹支撑"
+    },
+    {
+      "source": "major_base_4",
+      "target": "post_core_4",
+      "value": 3,
+      "label": "运筹支撑"
+    },
+    {
+      "source": "major_base_5",
+      "target": "post_core_7",
+      "value": 3,
+      "label": "物流支撑"
+    },
+    {
+      "source": "major_base_5",
+      "target": "post_core_12",
+      "value": 3,
+      "label": "物流支撑"
+    },
+    {
+      "source": "major_base_6",
+      "target": "post_core_1",
+      "value": 2,
+      "label": "技术支撑"
+    },
+    {
+      "source": "major_base_7",
+      "target": "post_core_10",
+      "value": 3,
+      "label": "机电支撑"
+    },
+    {
+      "source": "major_bg_1",
+      "target": "post_core_4",
+      "value": 3,
+      "label": "装备应用"
+    },
+    {
+      "source": "major_bg_2",
+      "target": "post_core_3",
+      "value": 2,
+      "label": "法律依据"
+    },
+    {
+      "source": "major_bg_2",
+      "target": "post_core_4",
+      "value": 2,
+      "label": "法律依据"
+    },
+    {
+      "source": "major_bg_3",
+      "target": "post_core_7",
+      "value": 3,
+      "label": "信息支撑"
+    },
+    {
+      "source": "major_bg_3",
+      "target": "post_core_8",
+      "value": 3,
+      "label": "信息支撑"
+    },
+    {
+      "source": "major_bg_4",
+      "target": "post_core_5",
+      "value": 2,
+      "label": "武器技术"
+    },
+    {
+      "source": "major_bg_5",
+      "target": "post_core_4",
+      "value": 2,
+      "label": "弹药知识"
+    },
+    {
+      "source": "major_bg_6",
+      "target": "post_core_5",
+      "value": 3,
+      "label": "武器原理"
+    },
+    {
+      "source": "major_bg_7",
+      "target": "post_core_4",
+      "value": 3,
+      "label": "特种装备"
+    },
+    {
+      "source": "military_base_2",
+      "target": "post_core_3",
+      "value": 2,
+      "label": "战略指导"
+    },
+    {
+      "source": "military_base_2",
+      "target": "post_core_4",
+      "value": 2,
+      "label": "战略指导"
+    },
+    {
+      "source": "military_base_5",
+      "target": "post_core_3",
+      "value": 3,
+      "label": "战术支撑"
+    },
+    {
+      "source": "military_base_5",
+      "target": "post_core_4",
+      "value": 3,
+      "label": "战术支撑"
+    },
+    {
+      "source": "military_base_6",
+      "target": "post_core_5",
+      "value": 2,
+      "label": "战术能力"
+    },
+    {
+      "source": "science_1",
+      "target": "major_base_4",
+      "value": 3,
+      "label": "数学基础"
+    },
+    {
+      "source": "science_2",
+      "target": "major_base_3",
+      "value": 2,
+      "label": "工程数学"
+    },
+    {
+      "source": "science_3",
+      "target": "major_base_6",
+      "value": 2,
+      "label": "物理基础"
+    },
+    {
+      "source": "science_6",
+      "target": "major_bg_3",
+      "value": 2,
+      "label": "信息基础"
+    },
+    {
+      "source": "post_core_3",
+      "target": "post_core_4",
+      "value": 2,
+      "label": "任务关联"
+    },
+    {
+      "source": "post_core_7",
+      "target": "post_core_8",
+      "value": 3,
+      "label": "保障管理"
+    },
+    {
+      "source": "post_core_9",
+      "target": "post_core_7",
+      "value": 2,
+      "label": "业务关联"
+    },
+    {
+      "source": "post_core_10",
+      "target": "post_core_11",
+      "value": 3,
+      "label": "维修报废"
+    },
+    {
+      "source": "political_2",
+      "target": "military_base_1",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "political_3",
+      "target": "military_base_1",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "political_5",
+      "target": "military_base_1",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "major_bg_1",
+      "target": "10",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "major_bg_1",
+      "target": "major_bg_8",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "major_bg_1",
+      "target": "major_bg_7",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "major_bg_7",
+      "target": "major_bg_10",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "major_bg_7",
+      "target": "major_bg_8",
+      "value": 3,
+      "label": "支撑"
+    },
+    {
+      "source": "major_bg_7",
+      "target": "major_bg_7",
+      "value": 3,
+      "label": "支撑"
+    }
+  ],
+  "statistics": {
+    "total_nodes": 56,
+    "total_links": 98,
+    "node_types": [
+      {
+        "type": "模块节点",
+        "count": 7,
+        "description": "包括主体模块和6个功能模块"
+      },
+      {
+        "type": "具体课程",
+        "count": 49,
+        "description": "各模块下的具体课程"
+      },
+      {
+        "type": "关系类型",
+        "count": 4,
+        "description": "包含、支撑、基础支撑、关联"
+      }
+    ],
+    "module_summary": {
+      "post_core": {
+        "name": "装备岗位",
+        "course_count": 12,
+        "support_from": ["军事基础", "政治理论", "综合基础", "特色装备"]
+      },
+      "major_base": {
+        "name": "综合基础",
+        "course_count": 7,
+        "support_from": ["科学文化"]
+      },
+      "major_bg": {
+        "name": "特色装备",
+        "course_count": 7,
+        "support_from": ["科学文化"]
+      },
+      "military_base": {
+        "name": "军事基础",
+        "course_count": 8,
+        "support_to": ["装备岗位"]
+      },
+      "political": {
+        "name": "政治理论",
+        "course_count": 5,
+        "support_to": ["装备岗位"]
+      },
+      "science": {
+        "name": "科学文化",
+        "course_count": 8,
+        "support_to": ["综合基础", "特色装备"]
+      }
+    }
+  }
+}

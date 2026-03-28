@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>装备保障专业可视化平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+let courseCats = [], courseNodes = [], courseLinks = [];
+let talentCats = [], talentNodes = [], talentLinks = [];
+/* 三圈模型：第三屏主图内嵌数据 threeCircleData */
+const threeCircleData = {"nodes": [{"id": 0, "name": "内圈：“做正确的事情”", "category": "内圈", "symbolSize": 50, "itemStyle": {"color": "#FF6B6B"}}, {"id": 1, "name": "中圈：“把事情做正确”", "category": "中圈", "symbolSize": 50, "itemStyle": {"color": "#4ECDC4"}}, {"id": 2, "name": "外圈：“选择正确的人”", "category": "外圈", "symbolSize": 50, "itemStyle": {"color": "#45B7D1"}}, {"id": 3, "name": "装备工作能力", "category": "一级细分", "symbolSize": 40, "itemStyle": {"color": "#FFA07A"}}, {"id": 4, "name": "科学文化素养", "category": "一级细分", "symbolSize": 40, "itemStyle": {"color": "#FFA07A"}}, {"id": 5, "name": "政治工作能力", "category": "一级细分", "symbolSize": 40, "itemStyle": {"color": "#FFA07A"}}, {"id": 6, "name": "军事工作能力", "category": "一级细分", "symbolSize": 40, "itemStyle": {"color": "#FFA07A"}}, {"id": 7, "name": "身心健康能力", "category": "一级细分", "symbolSize": 40, "itemStyle": {"color": "#FFA07A"}}, {"id": 8, "name": "个人发展能力", "category": "一级细分", "symbolSize": 40, "itemStyle": {"color": "#FFA07A"}}, {"id": 9, "name": "装备保障管理知识", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 10, "name": "组织实施装备工作的能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 11, "name": "装备操作维护能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 12, "name": "装备发展建设能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 13, "name": "科学文化知识", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 14, "name": "分析和创新能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 15, "name": "思想政治知识", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 16, "name": "政治基础能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 17, "name": "军事基础知识", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 18, "name": "军事基础能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 19, "name": "身心健康基础知识", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 20, "name": "身心健康基础能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 21, "name": "自我认知能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 22, "name": "学习能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 23, "name": "协作能力", "category": "二级目标", "symbolSize": 30, "itemStyle": {"color": "#98D8C8"}}, {"id": 24, "name": "装备保障知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 25, "name": "装备管理知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 26, "name": "装备法规知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 27, "name": "装备业务知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 28, "name": "装备调配保障组织实施能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 29, "name": "装备技术保障组织实施能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 30, "name": "装备日常管理组织实施能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 31, "name": "装备结构原理知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 32, "name": "装备操作能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 33, "name": "装备维护能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 34, "name": "装备运用能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 35, "name": "装备发展规划知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 36, "name": "装备创新研究能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 37, "name": "追踪装备发展能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 38, "name": "自然科学知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 39, "name": "人文科学知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 40, "name": "公共工具性知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 41, "name": "思维能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 42, "name": "实践能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 43, "name": "表达能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 44, "name": "认知能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 45, "name": "党的政治理论知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 46, "name": "军队政治工作理论知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 47, "name": "其他政治理论", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 48, "name": "法规政策", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 49, "name": "政治鉴别能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 50, "name": "政治践行能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 51, "name": "军事共同基础知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 52, "name": "军事体育知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 53, "name": "军事理论知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 54, "name": "技战术基础知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 55, "name": "军事基本技能", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 56, "name": "科学带兵能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 57, "name": "体育运动知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 58, "name": "卫生健康知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 59, "name": "心理健康知识", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 60, "name": "体育运动技能", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 61, "name": "防护救护能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 62, "name": "心理调适能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 63, "name": "自我意识能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 64, "name": "自我评价能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 65, "name": "自主学习能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 66, "name": "团队协作能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}, {"id": 67, "name": "领导能力", "category": "三级目标", "symbolSize": 20, "itemStyle": {"color": "#F7DC6F"}}], "links": [{"source": 0, "target": 3, "value": 1.0, "lineStyle": {"width": 10.0, "opacity": 1}}, {"source": 3, "target": 9, "value": 0.2857142857142857, "lineStyle": {"width": 2.8571428571428568, "opacity": 0.4857142857142857}}, {"source": 9, "target": 24, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 9, "target": 25, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 9, "target": 26, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 9, "target": 27, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 3, "target": 10, "value": 0.21428571428571427, "lineStyle": {"width": 2.142857142857143, "opacity": 0.41428571428571426}}, {"source": 10, "target": 28, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 10, "target": 29, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 10, "target": 30, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 3, "target": 11, "value": 0.2857142857142857, "lineStyle": {"width": 2.8571428571428568, "opacity": 0.4857142857142857}}, {"source": 11, "target": 31, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 11, "target": 32, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 11, "target": 33, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 11, "target": 34, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 3, "target": 12, "value": 0.21428571428571427, "lineStyle": {"width": 2.142857142857143, "opacity": 0.41428571428571426}}, {"source": 12, "target": 35, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 12, "target": 36, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 12, "target": 37, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 1, "target": 4, "value": 0.3684210526315789, "lineStyle": {"width": 3.6842105263157894, "opacity": 0.5684210526315789}}, {"source": 4, "target": 13, "value": 0.42857142857142855, "lineStyle": {"width": 4.285714285714286, "opacity": 0.6285714285714286}}, {"source": 13, "target": 38, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 13, "target": 39, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 13, "target": 40, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 4, "target": 14, "value": 0.5714285714285714, "lineStyle": {"width": 5.7142857142857135, "opacity": 0.7714285714285714}}, {"source": 14, "target": 41, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 14, "target": 42, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 14, "target": 43, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 14, "target": 44, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 1, "target": 5, "value": 0.3157894736842105, "lineStyle": {"width": 3.1578947368421053, "opacity": 0.5157894736842106}}, {"source": 5, "target": 15, "value": 0.6666666666666666, "lineStyle": {"width": 6.666666666666666, "opacity": 0.8666666666666667}}, {"source": 15, "target": 45, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 15, "target": 46, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 15, "target": 47, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 15, "target": 48, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 5, "target": 16, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 16, "target": 49, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 16, "target": 50, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 1, "target": 6, "value": 0.3157894736842105, "lineStyle": {"width": 3.1578947368421053, "opacity": 0.5157894736842106}}, {"source": 6, "target": 17, "value": 0.6666666666666666, "lineStyle": {"width": 6.666666666666666, "opacity": 0.8666666666666667}}, {"source": 17, "target": 51, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 17, "target": 52, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 17, "target": 53, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 17, "target": 54, "value": 0.25, "lineStyle": {"width": 2.5, "opacity": 0.45}}, {"source": 6, "target": 18, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 18, "target": 55, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 18, "target": 56, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 2, "target": 7, "value": 0.5454545454545454, "lineStyle": {"width": 5.454545454545454, "opacity": 0.7454545454545454}}, {"source": 7, "target": 19, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 19, "target": 57, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 19, "target": 58, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 19, "target": 59, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 7, "target": 20, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 20, "target": 60, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 20, "target": 61, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 20, "target": 62, "value": 0.3333333333333333, "lineStyle": {"width": 3.333333333333333, "opacity": 0.5333333333333333}}, {"source": 2, "target": 8, "value": 0.45454545454545453, "lineStyle": {"width": 4.545454545454545, "opacity": 0.6545454545454545}}, {"source": 8, "target": 21, "value": 0.4, "lineStyle": {"width": 4.0, "opacity": 0.6000000000000001}}, {"source": 21, "target": 63, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 21, "target": 64, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 8, "target": 22, "value": 0.2, "lineStyle": {"width": 2.0, "opacity": 0.4}}, {"source": 22, "target": 65, "value": 1.0, "lineStyle": {"width": 10.0, "opacity": 1}}, {"source": 8, "target": 23, "value": 0.4, "lineStyle": {"width": 4.0, "opacity": 0.6000000000000001}}, {"source": 23, "target": 66, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}, {"source": 23, "target": 67, "value": 0.5, "lineStyle": {"width": 5.0, "opacity": 0.7}}], "categories": [{"name": "内圈"}, {"name": "中圈"}, {"name": "外圈"}, {"name": "一级细分"}, {"name": "二级目标"}, {"name": "三级目标"}]};
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100vh;width:100vw;overflow:hidden;background:#fff;font-family:"Microsoft YaHei","PingFang SC",sans-serif;}
+body{display:flex;flex-direction:column;}
+#g-nav{flex-shrink:0;height:52px;background:linear-gradient(180deg,#fafbfc 0%,#fff 100%);
+       border-bottom:1px solid #E5E7EB;
+       position:relative;display:flex;align-items:center;padding:0 16px;
+       box-shadow:0 2px 8px rgba(15,23,42,.06);z-index:100;}
+.g-nav-left{display:flex;align-items:center;gap:8px;position:relative;z-index:2;}
+.g-nav-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+              font-size:clamp(17px,1.65vw,24px);font-weight:800;color:#0f172a;
+              letter-spacing:.06em;white-space:nowrap;pointer-events:none;
+              text-shadow:0 1px 0 rgba(255,255,255,.9);}
+.g-tab{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:6px;
+       font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;
+       color:#6B7280;background:transparent;transition:all .15s;}
+.g-tab:hover{background:#F1F5F9;color:#374151;}
+.g-tab.active{background:#1E3A5F;color:#fff;border-color:#1E3A5F;}
+.app-screen{flex:1;min-height:0;display:none;flex-direction:column;overflow:hidden;}
+.app-screen.active{display:flex;}
+.scr-header{flex-shrink:0;background:#fff;border-bottom:1px solid #E5E7EB;
+            padding:7px 14px;display:grid;grid-template-columns:1fr auto 1fr;
+            align-items:center;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.scr-main{flex:1;min-height:0;display:grid;
+          grid-template-columns:minmax(280px,22vw) minmax(0,1fr) minmax(280px,22vw);
+          gap:12px;padding:10px;}
+.side{min-height:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;
+      -webkit-overflow-scrolling:touch;}
+.side-s1 .chart-card{flex:1 1 45%;min-height:clamp(160px,24vh,300px);}
+.chart-card{flex:1 1 45%;min-height:clamp(168px,27vh,320px);background:#fff;border:1px solid #E5E7EB;border-radius:11px;
+            box-shadow:0 1px 3px rgba(0,0,0,.04);display:flex;flex-direction:column;padding:8px 10px 6px;}
+.ct{flex-shrink:0;font-size:.78rem;font-weight:700;color:#111827;margin:0 0 6px;}
+.chart-fill{flex:1;min-height:140px;width:100%;}
+.center-panel{min-height:0;display:flex;flex-direction:column;background:#fff;
+              border:1px solid #E5E7EB;border-radius:11px;
+              box-shadow:0 1px 4px rgba(0,0,0,.05);padding:10px 13px 9px;gap:7px;}
+.graph-wrap{flex:1;min-height:0;position:relative;border-radius:9px;
+            border:1px solid #E5E7EB;background:#F8FAFC;overflow:hidden;}
+.graph-div{width:100%;height:100%;}
+.sub-btn{padding:3px 10px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;
+         transition:all .15s;border:1px solid transparent;color:#6B7280;background:transparent;}
+.sub-btn:hover{background:#F1F5F9;color:#374151;}
+.sub-btn.active{background:#1E3A5F;color:#fff;border-color:#1E3A5F;}
+.chart-status{display:none;}
+.chart-status.show{display:block;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#D1D5DB;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- ══ GLOBAL TOP NAV ═══════════════════════════════════════════ -->
+<nav id="g-nav">
+  <div class="g-nav-left">
+    <button class="g-tab active" id="gTab1" onclick="switchScreen(1)"><i class="fas fa-network-wired"></i> 课程体系</button>
+    <button class="g-tab" id="gTab2" onclick="switchScreen(2)"><i class="fas fa-bullseye"></i> 人才培养</button>
+    <button class="g-tab" id="gTab3" onclick="switchScreen(3)"><i class="fas fa-circle-notch"></i> 三圈模型</button>
+  </div>
+  <div class="g-nav-center">装备保障专业可视化平台</div>
+</nav>
+
+<!-- ══ SCREEN 1: 装备专业课程体系（demo05.json） ══ -->
+<div id="screen-1" class="app-screen active">
+  <div class="scr-header">
+    <div></div>
+    <div class="flex items-center gap-2 justify-center">
+      <div style="width:28px;height:28px;border-radius:7px;background:#1E3A5F;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="fas fa-project-diagram" style="color:#fff;font-size:11px;"></i>
+      </div>
+      <h1 style="font-size:1.05rem;font-weight:700;color:#111827;white-space:nowrap;">装备专业课程体系拓扑图</h1>
+    </div>
+    <div id="s1Meta" class="flex flex-wrap gap-2 justify-end"></div>
+  </div>
+  <div class="scr-main">
+    <div class="side side-s1">
+      
+      <div class="chart-card">
+        <p class="ct">各类别节点数（漏斗）</p>
+        <div id="s1LeftTop" class="chart-fill"></div>
+      </div>
+      <div class="chart-card">
+        <p class="ct">各类别 symbolSize 合计（条形）</p>
+        <div id="s1LeftMid" class="chart-fill"></div>
+      </div>
+    </div>
+    <div class="center-panel" id="s1Center">
+      <div class="flex items-start justify-between gap-2 flex-shrink-0 flex-wrap">
+        <div class="flex items-center gap-2 text-xs text-gray-400">
+          <i class="fas fa-project-diagram" style="color:#1E3A5F;"></i><span>装备专业主干课程拓扑</span>
+        </div>
+        <div class="flex gap-1.5 flex-shrink-0">
+          <button onclick="s1Reset()" class="sub-btn">
+            <i class="fas fa-redo mr-1"></i>重置
+          </button>
+          <button onclick="s1TogglePhysics()" id="s1PhysBtn" class="sub-btn active">
+            <i class="fas fa-magic mr-1"></i>力导向
+          </button>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <div id="s1ChartStatus" class="chart-status absolute top-3 left-3 right-3 z-10 rounded-lg bg-slate-800/90 text-white text-sm px-4 py-2"></div>
+        <div id="s1Main" class="graph-div"></div>
+      </div>
+    </div>
+    <div class="side side-s1">
+      <div class="chart-card">
+        <p class="ct">各类别平均节点规模（symbolSize 均值·雷达）</p>
+        <div id="s1RightTop" class="chart-fill"></div>
+      </div>
+      <div class="chart-card">
+        <p class="ct">单课节点规模 Top（symbolSize）</p>
+        <div id="s1WordCloud" class="chart-fill"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 2: 人才培养目标拓扑（three.json） ═══════════ -->
+<div id="screen-2" class="app-screen">
+  <div class="scr-header">
+    <div></div>
+    <div class="flex items-center gap-2 justify-center">
+      <h1 style="font-size:1.05rem;font-weight:700;color:#111827;white-space:nowrap;">人才培养目标拓扑图</h1>
+    </div>
+    <div id="s2Meta" class="flex flex-wrap gap-2 justify-end"></div>
+  </div>
+  <div class="scr-main">
+    <div class="side">
+      <div class="chart-card">
+        <p class="ct">各类别节点数（条形）</p>
+        <div id="s2LeftTop" class="chart-fill"></div>
+      </div>
+      <div class="chart-card">
+        <p class="ct">最大类别节点数占比（仪表盘）</p>
+        <div id="s2LeftBot" class="chart-fill"></div>
+      </div>
+    </div>
+    <div class="center-panel" id="s2Center">
+      <div class="flex items-start justify-between gap-2 flex-shrink-0 flex-wrap">
+        <div class="flex items-center gap-2 text-xs text-gray-400">
+          <i class="fas fa-sitemap" style="color:#1E3A5F;"></i><span>人才培养目标拓扑</span>
+        </div>
+        <div class="flex gap-1.5 flex-shrink-0">
+          <button onclick="s2Reset()" class="sub-btn">
+            <i class="fas fa-redo mr-1"></i>重置
+          </button>
+          <button onclick="s2TogglePhysics()" id="s2PhysBtn" class="sub-btn active">
+            <i class="fas fa-magic mr-1"></i>力导向
+          </button>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <div id="s2ChartStatus" class="chart-status absolute top-3 left-3 right-3 z-10 rounded-lg bg-slate-800/90 text-white text-sm px-4 py-2"></div>
+        <div id="s2Main" class="graph-div"></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="chart-card">
+        <p class="ct">各类别：平均度·均边宽·节点数（平行坐标）</p>
+        <div id="s2RightTop" class="chart-fill"></div>
+      </div>
+      <div class="chart-card">
+        <p class="ct">高度数节点 Top（象形柱）</p>
+        <div id="s2WordCloud" class="chart-fill"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 3: 三圈模型 ═══════════════════════════════════════ -->
+<div id="screen-3" class="app-screen">
+  <div class="scr-header">
+    <div></div>
+    <div class="flex items-center gap-2 justify-center">
+      <div style="width:28px;height:28px;border-radius:7px;background:#1E3A5F;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="fas fa-circle-notch" style="color:#fff;font-size:11px;"></i>
+      </div>
+      <h1 style="font-size:1.05rem;font-weight:700;color:#111827;white-space:nowrap;">三圈模型关系图</h1>
+    </div>
+    <div id="s3Meta" class="flex flex-wrap gap-2 justify-end"></div>
+  </div>
+  <div class="scr-main">
+    <div class="side">
+      <div class="chart-card">
+        <p class="ct">工作能力域三级目标条目（玫瑰）</p>
+        <div id="s3LeftTop" class="chart-fill"></div>
+      </div>
+      <div class="chart-card">
+        <p class="ct">连边权重区间频数（柱状直方）</p>
+        <div id="s3LeftBot" class="chart-fill"></div>
+      </div>
+    </div>
+    <div class="center-panel" id="s3Center">
+      <div class="flex items-start justify-between gap-2 flex-shrink-0 flex-wrap">
+        <div class="flex items-center gap-2 text-xs text-gray-400">
+          <i class="fas fa-circle-notch" style="color:#1E3A5F;"></i><span>三圈结构</span>
+        </div>
+        <div class="flex gap-1.5 flex-shrink-0">
+          <button onclick="s3Reset()" class="sub-btn">
+            <i class="fas fa-redo mr-1"></i>重置
+          </button>
+          <button onclick="s3TogglePhysics()" id="s3PhysBtn" class="sub-btn active">
+            <i class="fas fa-magic mr-1"></i>力导向
+          </button>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <div id="s3ChartStatus" class="chart-status absolute top-3 left-3 right-3 z-10 rounded-lg bg-slate-800/90 text-white text-sm px-4 py-2"></div>
+        <div id="s3Main" class="graph-div"></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="chart-card">
+        <p class="ct">知识单元：节点规模 × 均权重（气泡）</p>
+        <div id="s3RightTop" class="chart-fill"></div>
+      </div>
+      <div class="chart-card">
+        <p class="ct">各圈层外向连边均权重对比（雷达）</p>
+        <div id="s3WordCloud" class="chart-fill"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ JAVASCRIPT ════════════════════════════════════════════════ -->
+<script src="integrated-graph-abc.js"></script>
+<script>
+/* ── SCREEN SWITCHING ─────────────────────────────────────── */
+let s2Inited = false;
+let s3Inited = false;
+function switchScreen(n) {
+  document.getElementById('gTab1').classList.toggle('active', n===1);
+  document.getElementById('gTab2').classList.toggle('active', n===2);
+  document.getElementById('gTab3').classList.toggle('active', n===3);
+  document.getElementById('screen-1').classList.toggle('active', n===1);
+  document.getElementById('screen-2').classList.toggle('active', n===2);
+  document.getElementById('screen-3').classList.toggle('active', n===3);
+  if (n===2 && !s2Inited) { s2Inited=true; initScreen2(); }
+  else if (n===3 && !s3Inited) { s3Inited=true; initScreen3(); }
+  else requestAnimationFrame(()=>{
+    if(n===1){ s1.mc?.resize(); s1.lt?.resize(); s1.lm?.resize(); s1.rt?.resize(); s1.wc?.resize(); }
+    if(n===2){ s2.mc?.resize(); s2.lt?.resize(); s2.lb?.resize(); s2.rt?.resize(); s2.wc?.resize(); }
+    if(n===3){ s3.mc?.resize(); s3.lt?.resize(); s3.lb?.resize(); s3.rt?.resize(); s3.wc?.resize(); }
+  });
+}
+
+/* ── SHARED UTILITIES ─────────────────────────────────────── */
+function buildAdj(links) {
+  const m = new Map();
+  links.forEach(l => {
+    const s = String(l.source);
+    const t = String(l.target);
+    if(!m.has(s)) m.set(s, new Set());
+    if(!m.has(t)) m.set(t, new Set());
+    m.get(s).add(t);
+    m.get(t).add(s);
+  });
+  return m;
+}
+
+const CAT_FALLBACK_COLORS = ['#6366F1','#0EA5E9','#10B981','#F59E0B','#EC4899','#8B5CF6','#14B8A6','#F97316'];
+
+/** demo05.json → ECharts graph */
+function normalizeCourseGraph(raw) {
+  const cats = (raw.categories || []).map(c => ({
+    name: c.name,
+    itemStyle: { color: (c.itemStyle && c.itemStyle.color) || c.color || '#94a3b8' }
+  }));
+  let maxC = 0;
+  (raw.nodes || []).forEach(n => { maxC = Math.max(maxC, n.category | 0); });
+  while (cats.length <= maxC) {
+    cats.push({ name: '扩展类别' + cats.length, itemStyle: { color: '#78909c' } });
+  }
+  const nodes = (raw.nodes || []).map(n => ({
+    ...n,
+    id: String(n.id),
+    category: n.category | 0
+  }));
+  const links = (raw.links || []).map(l => ({
+    source: String(l.source),
+    target: String(l.target),
+    lineStyle: l.lineStyle || {},
+    value: l.value,
+    label: l.label
+  }));
+  return { categories: cats, nodes, links };
+}
+
+/** three.json → 与屏二 talent 结构一致 */
+function normalizeThreeJson(raw) {
+  const nodesArr = raw.nodes || [];
+  const catOrder = [];
+  const catMap = {};
+  nodesArr.forEach(n => {
+    const c = n.category;
+    if (catMap[c] === undefined) {
+      catMap[c] = catOrder.length;
+      catOrder.push(c);
+    }
+  });
+  const cats = catOrder.map(name => {
+    const sample = nodesArr.find(n => n.category === name);
+    return { name, itemStyle: { color: sample?.itemStyle?.color || '#888' } };
+  });
+  const nodes = nodesArr.map((n, i) => ({
+    id: String(i),
+    name: n.name,
+    symbolSize: n.symbolSize,
+    value: n.value,
+    category: catMap[n.category],
+    itemStyle: n.itemStyle,
+    x: n.x,
+    y: n.y
+  }));
+  const links = (raw.links || []).map(l => ({
+    source: String(l.source),
+    target: String(l.target),
+    lineStyle: l.lineStyle || {}
+  }));
+  return { categories: cats, nodes, links };
+}
+
+/* 屏一侧栏由 demo05 加载后 buildS1SideFromCourse() 汇总；屏二侧栏由 three.json 在 s2UpdateSide 中汇总 */
+
+/** 屏一：各类别节点数、symbolSize 合计/均值 → 漏斗 / 条形 / 雷达 */
+function buildS1SideFromCourse() {
+  const nCat = courseCats.length;
+  const counts = Array(nCat).fill(0);
+  const symSum = Array(nCat).fill(0);
+  courseNodes.forEach(n => {
+    const c = n.category | 0;
+    if (c < nCat) {
+      counts[c]++;
+      symSum[c] += Number(n.symbolSize) || 0;
+    }
+  });
+  const labels = courseCats.map(c => c.name);
+  const colors = courseCats.map(c => c.itemStyle?.color || '#94a3b8');
+  const avgSym = counts.map((cnt, i) => (cnt ? symSum[i] / cnt : 0));
+  return { labels, counts, symSum, colors, avgSym };
+}
+
+/** 屏一右下：按课程节点的 symbolSize 排序，与「按类别汇总」区分 */
+function buildS1TopCoursesBySymbolSize(n = 12) {
+  const sorted = [...courseNodes].sort((a, b) => (Number(b.symbolSize) || 0) - (Number(a.symbolSize) || 0)).slice(0, n);
+  return {
+    labels: sorted.map(node => (node.name && node.name.length > 10 ? node.name.slice(0, 9) + '…' : (node.name || ''))),
+    vals: sorted.map(node => Number(node.symbolSize) || 0),
+    colors: sorted.map(node => courseCats[node.category | 0]?.itemStyle?.color || '#94a3b8')
+  };
+}
+
+// ── S3-A: 各工作能力领域下三级目标条目数（三圈模型.xlsx col1）
+const ANA_S3_WORK = {
+  labels:['装备工作能力','科学文化素养','政治工作能力','军事工作能力','身心健康能力','个人发展能力'],
+  vals:  [14,7,6,6,6,5],
+  colors:['#FF6B6B','#4ECDC4','#45B7D1','#FFA07A','#98D8C8','#F7DC6F']
+};
+// ── S3-B: three_01 边权分布（0.2–0.4 段占绝大多数）
+const ANA_S3_VBINS = {
+  labels:['0–0.2','0.2–0.4','0.4–0.6','0.6–0.8','0.8–1.0'], vals:[0,45,16,2,2]
+};
+// ── S3-C: knowledge_system 各类别节点数 vs 平均权重（气泡：size=节点数）
+const ANA_S3_BUBBLE = [
+  {name:'装备管理知识',    x:17, y:1.41},
+  {name:'装备结构原理知识',x:15, y:1.53},
+  {name:'装备保障知识',    x:11, y:1.45},
+  {name:'装备日常管理',   x:9,  y:1.22},
+  {name:'装备业务知识',    x:9,  y:1.67},
+  {name:'装备创新研究能力',x:8,  y:1.5},
+  {name:'装备发展规划知识',x:7,  y:1.43},
+  {name:'装备操作能力',    x:5,  y:1.6},
+  {name:'装备调配保障',   x:5,  y:1.4},
+  {name:'装备技术保障',   x:5,  y:1.4},
+  {name:'追踪装备发展',   x:4,  y:2.0},
+  {name:'装备法规知识',    x:4,  y:1.75},
+  {name:'装备运用能力',    x:4,  y:1.75},
+  {name:'装备维护能力',    x:3,  y:1.67}
+];
+// ── S3-D: three_01 各圈层出边平均权重
+const ANA_S3_AVGW = {
+  labels:['内圈','外圈','一级细分','二级目标','中圈'],
+  vals:  [1.0,   0.5,   0.4,      0.341,     0.333]
+};
+
+/* ── 静态图表渲染函数 ───────────────────────────────────────── */
+const S_GRID = { top:8, right:14, bottom:4, left:4, containLabel:true };
+const S_AL   = { fontSize:9, color:'#6B7280' };
+
+function sHBar(chart, names, values, colors) {
+  const colList = typeof colors==='string' ? values.map(()=>colors) : colors;
+  chart.setOption({
+    tooltip:{ trigger:'axis' },
+    grid: S_GRID,
+    xAxis:{ type:'value', axisLabel:S_AL, splitLine:{ lineStyle:{ color:'#F3F4F6' } } },
+    yAxis:{ type:'category', data:names, axisLabel:{ fontSize:9, color:'#374151' }, axisTick:{show:false}, axisLine:{show:false} },
+    series:[{ type:'bar', data: values.map((v,i)=>({ value:v, itemStyle:{ color: colList[i]||'#1E3A5F', borderRadius:[0,4,4,0] } })),
+      label:{ show:true, position:'right', fontSize:9, color:'#6B7280' } }]
+  }, true);
+}
+
+function sVBar(chart, labels, vals, color) {
+  chart.setOption({
+    tooltip:{ trigger:'axis' },
+    grid:{ top:8, right:8, bottom:36, left:36 },
+    xAxis:{ type:'category', data:labels, axisLabel:{ rotate:20, fontSize:9, color:'#6B7280' } },
+    yAxis:{ type:'value', minInterval:1, axisLabel:S_AL, splitLine:{ lineStyle:{ color:'#F3F4F6' } } },
+    series:[{ type:'bar', data:vals, itemStyle:{ color:color||'#1E3A5F', borderRadius:[4,4,0,0] },
+      label:{ show:true, position:'top', fontSize:9, color:'#6B7280' } }]
+  }, true);
+}
+
+function sPie(chart, items) {
+  chart.setOption({
+    tooltip:{ trigger:'item', formatter: p=>`${p.name}: ${p.value} (${p.percent}%)` },
+    legend:{ bottom:0, textStyle:{ fontSize:8, color:'#6B7280' }, itemWidth:10, itemHeight:10 },
+    series:[{ type:'pie', radius:['36%','58%'], center:['50%','46%'], data:items,
+      label:{ fontSize:9, color:'#374151', formatter: p=>`${p.name}\n${p.value}` },
+      emphasis:{ itemStyle:{ shadowBlur:8, shadowColor:'rgba(0,0,0,.15)' } } }]
+  }, true);
+}
+
+function sRadar(chart, indicators, values, color) {
+  const max = Math.ceil(Math.max(...values)*1.25)||1;
+  chart.setOption({
+    tooltip:{},
+    radar:{ indicator: indicators.map(n=>({ name:n.length>10?n.slice(0,9)+'…':n, max })),
+      center:['50%','52%'], radius:'60%',
+      splitLine:{ lineStyle:{ color:'#E5E7EB' } }, axisLine:{ lineStyle:{ color:'#E5E7EB' } },
+      splitArea:{ areaStyle:{ color:['rgba(30,58,95,.04)','rgba(255,255,255,.9)'] } } },
+    series:[{ type:'radar', areaStyle:{ opacity:.22 }, lineStyle:{ width:2, color:color||'#1E3A5F' },
+      data:[{ value:values, name:'数量', itemStyle:{ color:color||'#1E3A5F' } }] }]
+  }, true);
+}
+
+/* 平行坐标：与散点区分，展示多条知识单元在同一标尺下的多维轮廓 */
+function sParallelTriple(chart, points) {
+  /* points: [{name, link, weight, n, color}] */
+  const maxL = Math.max(...points.map(p=>p.link), 0.1);
+  const maxW = Math.max(...points.map(p=>p.weight), 0.1);
+  const maxN = Math.max(...points.map(p=>p.n||0), 1);
+  chart.setOption({
+    tooltip:{ trigger:'item',
+      formatter: p=>{
+        const v = (p.data && p.data.value) || p.value;
+        const nm = (p.data && p.data.name) || p.name || '';
+        if (!v || !Array.isArray(v)) return nm;
+        return `<b>${nm}</b><br>均连边：${v[0]}<br>均权重：${v[1]}<br>节点数：${v[2]}`;
+      } },
+    parallel:{ left:36, right:28, top:28, bottom:18,
+      parallelAxisDefault:{ nameTextStyle:{ fontSize:9, color:'#6B7280' }, nameLocation:'end' } },
+    parallelAxis:[
+      { dim:0, name:'均连边', min:0, max:maxL*1.1 },
+      { dim:1, name:'均权重', min:1, max:maxW*1.05 },
+      { dim:2, name:'节点数', min:0, max:maxN*1.1 }
+    ],
+    series:[{
+      type:'parallel',
+      lineStyle:{ width:1.5, opacity:0.55 },
+      inactiveOpacity:0.12,
+      activeOpacity:1,
+      data: points.map(p=>({
+        value:[p.link, p.weight, p.n||0],
+        name:p.name,
+        lineStyle:{ color:p.color||'#1E3A5F', width:2 }
+      }))
+    }]
+  }, true);
+}
+
+function sBubbleXY(chart, items) {
+  const cols = ['#FF6B6B','#4ECDC4','#45B7D1','#FFA07A','#98D8C8','#F7DC6F','#BB8FCE','#85C1E9','#F8C471','#82E0AA','#F1948A','#AED6F1','#FDEBD0','#D7BDE2'];
+  const data = items.map((d,i)=>({
+    value:[d.x, d.y], name:d.name,
+    symbolSize: Math.max(8, d.x*2.2),
+    itemStyle:{ color: cols[i%cols.length] }
+  }));
+  chart.setOption({
+    tooltip:{ trigger:'item',
+      formatter: p=>`<b>${p.data.name}</b><br>节点数：${p.value[0]}<br>均权重：${p.value[1]}` },
+    grid:{ top:10, right:10, bottom:36, left:48 },
+    xAxis:{ type:'value', name:'节点数', nameTextStyle:{fontSize:9}, axisLabel:{fontSize:9,color:'#9CA3AF'}, splitLine:{lineStyle:{color:'#F3F4F6'}} },
+    yAxis:{ type:'value', name:'均权重', min:1, nameTextStyle:{fontSize:9}, axisLabel:{fontSize:9,color:'#9CA3AF'}, splitLine:{lineStyle:{color:'#F3F4F6'}} },
+    series:[{ type:'scatter', data }]
+  }, true);
+}
+
+/* ── 漏斗图 ─────────────────────────────────────────── */
+function sFunnelArr(chart, labels, vals, colors) {
+  const data = labels.map((l,i)=>({
+    name:l, value:vals[i],
+    itemStyle:{ color: Array.isArray(colors)?colors[i]:(colors||'#1E3A5F') }
+  })).sort((a,b)=>b.value-a.value);
+  chart.setOption({
+    tooltip:{ trigger:'item', formatter: p=>`${p.name}: ${p.value}` },
+    series:[{ type:'funnel', left:'6%', top:10, bottom:12, width:'88%',
+      sort:'descending', gap:2,
+      label:{ fontSize:9, color:'#374151', formatter: p=>`${p.name} ${p.value}` },
+      itemStyle:{ borderColor:'#fff', borderWidth:1 },
+      data }]
+  }, true);
+}
+
+/* ── 象形柱（重复符号表示离散计数，与折线趋势图区分）────────────── */
+function sPictorialHBar(chart, labels, vals, color) {
+  const maxV = Math.max(...vals, 1);
+  const short = labels.map(l=>l.length>8?l.slice(0,7)+'…':l);
+  chart.setOption({
+    tooltip:{ trigger:'axis', axisPointer:{ type:'shadow' },
+      formatter: ps=>{ const p=ps[0]; return `<b>${p.name}</b><br>支撑数：${p.value}`; } },
+    grid:{ top:6, right:18, bottom:6, left:4, containLabel:true },
+    xAxis:{ type:'value', max: Math.ceil(maxV)+0.5, min:0, minInterval:1,
+      axisLabel:S_AL, splitLine:{ lineStyle:{ color:'#F3F4F6' } } },
+    yAxis:{ type:'category', data: short, inverse:true, axisLabel:{ fontSize:8, color:'#374151' },
+      axisTick:{show:false}, axisLine:{show:false} },
+    series:[{
+      type:'pictorialBar',
+      symbol:'roundRect',
+      symbolRepeat:true,
+      symbolSize: [8, 10],
+      symbolMargin:'20%',
+      symbolRepeatDirection:'end',
+      z:10,
+      data: vals.map(v=>({ value:v, itemStyle:{ color: color||'#8B5CF6' } })),
+      label:{ show:true, position:'right', fontSize:9, color:'#6B7280', formatter: p=>p.value }
+    }]
+  }, true);
+}
+
+/* ── 仪表盘（显示知识/总体比率）────────────────────── */
+function sGauge(chart, label, value, total, color) {
+  const pct = total>0 ? Math.round(value/total*100) : 0;
+  chart.setOption({
+    series:[{ type:'gauge', center:['50%','58%'], radius:'78%',
+      startAngle:200, endAngle:-20,
+      min:0, max:100,
+      splitNumber:5,
+      axisLine:{ lineStyle:{ width:10, color:[[pct/100, color||'#45B7D1'],[1,'#E5E7EB']] } },
+      pointer:{ show:false },
+      axisTick:{ show:false }, splitLine:{ show:false }, axisLabel:{ show:false },
+      detail:{ valueAnimation:true, fontSize:20, fontWeight:700, color:color||'#45B7D1',
+               formatter: v=>`${v}%`, offsetCenter:[0,'10%'] },
+      title:{ fontSize:9, color:'#6B7280', offsetCenter:[0,'40%'] },
+      data:[{ value:pct, name:label }] }]
+  }, true);
+}
+
+/* ── 玫瑰图（南丁格尔）──────────────────────────────── */
+function sRose(chart, labels, vals, colors) {
+  const data = labels.map((l,i)=>({
+    name: l.length>8?l.slice(0,7)+'…':l,
+    value:vals[i],
+    itemStyle:{ color: Array.isArray(colors)?colors[i]:colors||'#1E3A5F' }
+  }));
+  chart.setOption({
+    tooltip:{ trigger:'item', formatter: p=>`${p.name}: ${p.value} (${p.percent}%)` },
+    legend:{ bottom:0, textStyle:{ fontSize:8, color:'#6B7280' }, itemWidth:10, itemHeight:10 },
+    series:[{ type:'pie', radius:['18%','68%'], center:['50%','46%'],
+      roseType:'area', data,
+      label:{ show:false },
+      emphasis:{ label:{ show:true, fontSize:9 }, itemStyle:{ shadowBlur:10, shadowColor:'rgba(0,0,0,.15)' } } }]
+  }, true);
+}
+
+/* ══ SCREEN 1 — 浅色课程拓扑 ════════════════════════════════ */
+const s1 = { physicsOn:true, mc:null, lt:null, lm:null, rt:null, wc:null };
+s1.adj = buildAdj(courseLinks);
+
+function s1BuildOpt() {
+  const bg = '#ffffff';
+  const nodes = courseNodes.map(n=>{
+    const color = courseCats[n.category]?.itemStyle?.color || '#94A3B8';
+    return { ...n, draggable:true,
+      label:{ show:true, position:'right', formatter:'{b}', color:'#1F2937',
+              fontSize:n.symbolSize>=45?11:n.symbolSize>=35?10:9,
+              fontWeight:n.symbolSize>=45?'bold':'normal' },
+      itemStyle:{ color, borderColor:bg, borderWidth:2,
+                  shadowBlur:5, shadowColor:'rgba(0,0,0,.12)' }
+    };
+  });
+  return {
+    backgroundColor: bg,
+    toolbox: graphToolbox('装备专业主干课程拓扑图'),
+    tooltip:{ trigger:'item', triggerOn:'mousemove', backgroundColor:'rgba(255,255,255,.95)',
+              borderColor:'#E5E7EB', borderWidth:1, textStyle:{ color:'#374151' },
+              formatter: p=>{
+                if (p.dataType!=='node') return '';
+                const d = p.data;
+                const cat = courseCats[d.category]?.name||'';
+                const deg = s1.adj.get(String(d.id))?.size||0;
+                let ex = '';
+                if (d.value) ex += `<br>说明：${d.value}`;
+                return `<b>${p.name}</b><br>类别：${cat}<br>邻接：${deg}${ex}`;
+              } },
+    legend:{ type:'scroll', orient:'horizontal', bottom:8, left:'center',
+             data:courseCats.map(c=>c.name),
+             textStyle:{ color:'#6B7280', fontSize:11 } },
+    series:[{
+      type:'graph', layout:s1.physicsOn?'force':'circular',
+      data: nodes,
+      links: courseLinks.map(l=>{
+        const src = courseNodes.find(n=>n.id===l.source);
+        const lc = (l.lineStyle && l.lineStyle.color) ? l.lineStyle.color
+          : (src ? courseCats[src.category]?.itemStyle?.color||'#CBD5E1' : '#CBD5E1');
+        const ls = l.lineStyle || {};
+        return { source:l.source, target:l.target,
+          lineStyle:{ color:lc, width:ls.width!=null?ls.width:1.5,
+            opacity:ls.opacity!=null?ls.opacity:0.72, curveness:ls.curveness!=null?ls.curveness:0.28 } };
+      }),
+      categories: courseCats,
+      roam:true, draggable:true, focusNodeAdjacency:true,
+      edgeSymbol:['none','arrow'], edgeSymbolSize:[0,7],
+      scaleLimit:{ min:.3, max:4 },
+      force:{ repulsion:s1.physicsOn?720:0, gravity:s1.physicsOn?0.06:0,
+              edgeLength:[80,200], layoutAnimation:true },
+      emphasis:{ focus:'adjacency', lineStyle:{ width:8 },
+                 itemStyle:{ shadowBlur:14, shadowColor:'rgba(0,0,0,.25)' } }
+    }]
+  };
+}
+
+function s1Render() { s1.mc.setOption(s1BuildOpt(), true); }
+
+function s1Reset() { s1.mc.dispatchAction({ type:'restore' }); s1Render(); }
+function s1TogglePhysics() {
+  s1.physicsOn = !s1.physicsOn;
+  document.getElementById('s1PhysBtn').innerHTML = `<i class="fas fa-magic mr-1"></i>${s1.physicsOn?'力导向':'环形'}`;
+  s1Render();
+}
+
+async function initScreen1() {
+  const st = document.getElementById('s1ChartStatus');
+  st.textContent='加载 demo05.json…'; st.classList.add('show');
+  try {
+    const res = await fetch('demo05.json');
+    if (!res.ok) throw new Error('无法加载 demo05.json');
+    const g = normalizeCourseGraph(await res.json());
+    courseCats = g.categories;
+    courseNodes = g.nodes;
+    courseLinks = g.links;
+    s1.adj = buildAdj(courseLinks);
+
+    s1.mc = echarts.init(document.getElementById('s1Main'), null, EC_INIT);
+    s1.lt = echarts.init(document.getElementById('s1LeftTop'));
+    s1.lm = echarts.init(document.getElementById('s1LeftMid'));
+    s1.rt = echarts.init(document.getElementById('s1RightTop'));
+    s1.wc = echarts.init(document.getElementById('s1WordCloud'));
+
+    const S1 = buildS1SideFromCourse();
+    const S1top = buildS1TopCoursesBySymbolSize(12);
+    sFunnelArr(s1.lt, S1.labels, S1.counts, S1.colors);
+    sHBar(s1.lm, S1.labels, S1.symSum, S1.colors);
+    sRadar(s1.rt, S1.labels, S1.avgSym, '#1E3A5F');
+    sHBar(s1.wc, S1top.labels, S1top.vals, S1top.colors);
+
+    s1Render();
+    s1.mc.on('click', p=>{ if(p.dataType!=='node') return; });
+    st.classList.remove('show');
+    requestAnimationFrame(()=>{ s1.mc?.resize(); s1.lt?.resize(); s1.lm?.resize(); s1.rt?.resize(); s1.wc?.resize(); });
+
+    document.getElementById('s1Meta').innerHTML =
+      [`${courseNodes.length} 节点`,`${courseLinks.length} 连边`,`${courseCats.length} 类别`,'demo05.json'].map(t=>
+        `<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">${t}</span>`
+      ).join('');
+
+    window.addEventListener('resize', ()=>{
+      s1.mc?.resize(); s1.lt?.resize(); s1.lm?.resize(); s1.rt?.resize(); s1.wc?.resize();
+      s2.mc?.resize(); s2.lt?.resize(); s2.lb?.resize(); s2.rt?.resize(); s2.wc?.resize();
+      s3.mc?.resize(); s3.lt?.resize(); s3.lb?.resize(); s3.rt?.resize(); s3.wc?.resize();
+    });
+  } catch(e) { st.textContent = e.message; console.error(e); }
+}
+
+/* ══ SCREEN 2 — 人才培养 ═════════════════════════════════════ */
+let talentAdj = buildAdj(talentLinks);
+const s2 = { physicsOn:true, mc:null, lt:null, lb:null, rt:null, wc:null };
+
+function s2BuildOpt() {
+  const nodes = talentNodes;
+  const links = talentLinks;
+  const cats = talentCats;
+  const adj = talentAdj;
+  const layoutType = s2.physicsOn ? 'force' : 'none';
+  const gNodes = nodes.map(n=>{
+    const col = n.itemStyle?.color || cats[n.category]?.itemStyle?.color
+      || CAT_FALLBACK_COLORS[(n.category||0) % CAT_FALLBACK_COLORS.length];
+    return { ...n, draggable:true,
+      label:{ show:true, position:'right', formatter:'{b}', color:'#1F2937',
+              fontSize:n.symbolSize>=70?12:n.symbolSize>=40?11:9,
+              fontWeight:n.symbolSize>=40?'bold':'normal' },
+      itemStyle:{ color:col, borderColor:'#fff', borderWidth:2,
+                  shadowBlur:4, shadowColor:'rgba(0,0,0,.12)' }
+    };
+  });
+  const linkSeries = links.map(l=>{
+    const src = nodes.find(n=>String(n.id)===String(l.source));
+    const lc = (l.lineStyle && l.lineStyle.color) ? l.lineStyle.color
+      : (src ? src.itemStyle?.color||cats[src.category]?.itemStyle?.color||'#CBD5E1' : '#CBD5E1');
+    return { ...l, lineStyle:{ color:lc, width:l.lineStyle?.width||1.5, opacity:.66, curveness:.22 } };
+  });
+  const series = {
+    type:'graph', layout: layoutType,
+    data: gNodes,
+    links: linkSeries,
+    categories: cats,
+    roam:true, draggable:true, focusNodeAdjacency:true,
+    scaleLimit:{ min:.3, max:4 },
+    edgeSymbol:['none','arrow'], edgeSymbolSize:[0,7],
+    emphasis:{ focus:'adjacency', lineStyle:{ width:8 },
+               itemStyle:{ shadowBlur:14, shadowColor:'rgba(0,0,0,.22)' } }
+  };
+  if (layoutType === 'force') {
+    series.force = { repulsion:520, gravity:0.12, edgeLength:[90,260], layoutAnimation:true, friction:0.65 };
+  }
+  return {
+    backgroundColor:'#ffffff',
+    toolbox: graphToolbox('人才培养目标拓扑图'),
+    tooltip:{ trigger:'item', triggerOn:'mousemove', backgroundColor:'rgba(255,255,255,.95)',
+              borderColor:'#E5E7EB', borderWidth:1, textStyle:{ color:'#374151' },
+              formatter: p=>p.dataType==='node'?
+                `<b>${p.name}</b><br>类别：${cats[p.data.category]?.name}<br>关联：${adj.get(String(p.data.id))?.size||0} 个`:'' },
+    legend:{ type:'scroll', orient:'horizontal', bottom:8, left:'center',
+             data:cats.map(c=>c.name), textStyle:{ color:'#6B7280', fontSize:11 } },
+    series:[series]
+  };
+}
+
+function s2PhysBtnLabel() {
+  const t = s2.physicsOn ? '力导向' : '固定布局';
+  document.getElementById('s2PhysBtn').innerHTML = `<i class="fas fa-magic mr-1"></i>${t}`;
+}
+
+function s2UpdateSide() {
+  const cats = talentCats;
+  const nodes = talentNodes;
+  const links = talentLinks;
+  const adj = talentAdj;
+  if (!nodes.length) {
+    document.getElementById('s2Meta').innerHTML =
+      `<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">无节点数据</span>`;
+    return;
+  }
+  const nCat = cats.length;
+  const counts = Array(nCat).fill(0);
+  const nodeCat = new Map();
+  nodes.forEach(n => {
+    const c = n.category | 0;
+    nodeCat.set(String(n.id), c);
+    if (c < nCat) counts[c]++;
+  });
+  const labels = cats.map(c => c.name);
+  const colors = cats.map(c => c.itemStyle?.color || '#888');
+  const total = nodes.length || 1;
+  let topIdx = 0;
+  for (let i = 1; i < nCat; i++) if (counts[i] > counts[topIdx]) topIdx = i;
+
+  sHBar(s2.lt, labels, counts, colors);
+  sGauge(s2.lb, '最大类别占比', counts[topIdx], total, colors[topIdx] || '#45B7D1');
+
+  const parallelPts = [];
+  for (let ci = 0; ci < nCat; ci++) {
+    const ids = nodes.filter(n => (n.category | 0) === ci).map(n => String(n.id));
+    const n = ids.length;
+    let degSum = 0;
+    ids.forEach(id => { degSum += adj.get(id)?.size || 0; });
+    const meanDeg = n ? degSum / n : 0;
+    let wSum = 0, wCnt = 0;
+    links.forEach(l => {
+      const s = String(l.source), t = String(l.target);
+      const cs = nodeCat.get(s), ct = nodeCat.get(t);
+      if (cs === ci || ct === ci) {
+        wSum += (l.lineStyle && l.lineStyle.width != null) ? l.lineStyle.width : 1.5;
+        wCnt++;
+      }
+    });
+    const meanW = wCnt ? wSum / wCnt : 1;
+    const nm = labels[ci].length > 12 ? labels[ci].slice(0, 11) + '…' : labels[ci];
+    parallelPts.push({ name: nm, link: meanDeg, weight: meanW, n, color: colors[ci] });
+  }
+  sParallelTriple(s2.rt, parallelPts);
+
+  const topDeg = nodes.map(n => ({
+    name: n.name,
+    deg: adj.get(String(n.id))?.size || 0
+  })).sort((a, b) => b.deg - a.deg).slice(0, 14);
+  sPictorialHBar(s2.wc, topDeg.map(d => d.name), topDeg.map(d => d.deg), '#8B5CF6');
+
+  document.getElementById('s2Meta').innerHTML =
+    [`${talentNodes.length} 节点`,`${talentLinks.length} 边`,`${talentCats.length} 类别`,'three.json'].map(t=>
+      `<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">${t}</span>`
+    ).join('');
+}
+
+function s2Reset() { s2.mc.dispatchAction({ type:'restore' }); s2.mc.setOption(s2BuildOpt(), true); }
+function s2TogglePhysics() {
+  s2.physicsOn = !s2.physicsOn;
+  s2PhysBtnLabel();
+  s2.mc.setOption(s2BuildOpt(), true);
+}
+
+async function initScreen2() {
+  const st = document.getElementById('s2ChartStatus');
+  st.textContent='加载 three.json…'; st.classList.add('show');
+  try {
+    const res = await fetch('three.json');
+    if (!res.ok) throw new Error('无法加载 three.json');
+    const g = normalizeThreeJson(await res.json());
+    talentCats = g.categories;
+    talentNodes = g.nodes;
+    talentLinks = g.links;
+    talentAdj = buildAdj(talentLinks);
+
+    s2.mc = echarts.init(document.getElementById('s2Main'), null, EC_INIT);
+    s2.lt = echarts.init(document.getElementById('s2LeftTop'));
+    s2.lb = echarts.init(document.getElementById('s2LeftBot'));
+    s2.rt = echarts.init(document.getElementById('s2RightTop'));
+    s2.wc = echarts.init(document.getElementById('s2WordCloud'));
+    s2PhysBtnLabel();
+    s2.mc.setOption(s2BuildOpt(), true);
+    s2UpdateSide();
+    st.classList.remove('show');
+    requestAnimationFrame(()=>{ s2.mc?.resize(); s2.lt?.resize(); s2.lb?.resize(); s2.rt?.resize(); s2.wc?.resize(); });
+  } catch(e) { st.textContent = e.message; console.error(e); }
+}
+
+/* ══ SCREEN 3 — 三圈模型（内嵌 threeCircleData）══ */
+const tcNames = threeCircleData.categories.map(c=>c.name);
+const tcIdx   = Object.fromEntries(tcNames.map((n,i)=>[n,i]));
+const tcPal   = ['#FF6B6B','#4ECDC4','#45B7D1','#FFA07A','#98D8C8','#F7DC6F'];
+const tcCats  = threeCircleData.categories.map((c,i)=>{
+  const col = threeCircleData.nodes.find(n=>n.category===c.name)?.itemStyle?.color || tcPal[i%6];
+  return { name:c.name, itemStyle:{ color:col } };
+});
+const tcNodes = threeCircleData.nodes.map((n,i)=>({
+  ...n, id:String(n.id??i), category: tcIdx[n.category]??0
+}));
+const tcLinks = threeCircleData.links.map(l=>({
+  ...l, source:String(l.source), target:String(l.target)
+}));
+const tcAdj = buildAdj(tcLinks);
+const s3 = { physicsOn:true, mc:null, lt:null, lb:null, rt:null, wc:null };
+
+function s3BuildOpt() {
+  const nodes = tcNodes;
+  const links = tcLinks;
+  const cats = tcCats;
+  const adj = tcAdj;
+  const layoutType = s3.physicsOn ? 'force' : 'circular';
+  const gNodes = nodes.map(n=>{
+    const col = n.itemStyle?.color || cats[n.category]?.itemStyle?.color
+      || CAT_FALLBACK_COLORS[(n.category||0) % CAT_FALLBACK_COLORS.length];
+    return { ...n, draggable:true,
+      label:{ show:true, position:'right', formatter:'{b}', color:'#1F2937',
+              fontSize:n.symbolSize>=70?12:n.symbolSize>=40?11:9,
+              fontWeight:n.symbolSize>=40?'bold':'normal' },
+      itemStyle:{ color:col, borderColor:'#fff', borderWidth:2,
+                  shadowBlur:4, shadowColor:'rgba(0,0,0,.12)' }
+    };
+  });
+  const linkSeries = links.map(l=>({
+    ...l,
+    lineStyle:{ ...(l.lineStyle||{}), curveness:0 }
+  }));
+  const series = {
+    type:'graph', layout: layoutType,
+    data: gNodes,
+    links: linkSeries,
+    categories: cats,
+    roam:true, draggable:true, focusNodeAdjacency:true,
+    scaleLimit:{ min:.3, max:4 },
+    animation:false,
+    edgeSymbol:['circle','arrow'],
+    edgeSymbolSize:[4,10],
+    emphasis:{ focus:'adjacency', lineStyle:{ width:8 },
+               itemStyle:{ shadowBlur:14, shadowColor:'rgba(0,0,0,.22)' } }
+  };
+  if (layoutType === 'force') {
+    series.force = { repulsion:1000, gravity:.1, edgeLength:200, layoutAnimation:true };
+  }
+  return {
+    backgroundColor:'#ffffff',
+    toolbox: graphToolbox('三圈模型拓扑图'),
+    tooltip:{ trigger:'item', triggerOn:'mousemove', backgroundColor:'rgba(255,255,255,.95)',
+              borderColor:'#E5E7EB', borderWidth:1, textStyle:{ color:'#374151' },
+              formatter: p=>p.dataType==='node'?
+                `<b>${p.name}</b><br>类别：${cats[p.data.category]?.name}<br>关联：${adj.get(String(p.data.id))?.size||0} 个`:'' },
+    legend:{ type:'scroll', orient:'horizontal', bottom:8, left:'center',
+             data:cats.map(c=>c.name), textStyle:{ color:'#6B7280', fontSize:11 } },
+    series:[series]
+  };
+}
+
+function s3PhysBtnLabel() {
+  const t = s3.physicsOn ? '力导向' : '环形';
+  document.getElementById('s3PhysBtn').innerHTML = `<i class="fas fa-magic mr-1"></i>${t}`;
+}
+
+function s3UpdateSide() {
+  // 左上：工作能力域条目数 → 玫瑰图
+  sRose(s3.lt, ANA_S3_WORK.labels, ANA_S3_WORK.vals, ANA_S3_WORK.colors);
+  // 左下：边权区间频数 → 柱状直方（与面积折线区分）
+  sVBar(s3.lb, ANA_S3_VBINS.labels, ANA_S3_VBINS.vals, '#4ECDC4');
+  // 右上：节点规模 × 均权重 → 气泡
+  sBubbleXY(s3.rt, ANA_S3_BUBBLE);
+  // 右下：各圈层外向均权重 → 雷达（全屏唯一雷达，多维对比）
+  sRadar(s3.wc, ANA_S3_AVGW.labels, ANA_S3_AVGW.vals, '#FF6B6B');
+  document.getElementById('s3Meta').innerHTML =
+    ['44 三级目标','6 工作能力域','65 加权连边','14 知识单元'].map(t=>
+      `<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">${t}</span>`
+    ).join('');
+}
+
+function s3Reset() { s3.mc.dispatchAction({ type:'restore' }); s3.mc.setOption(s3BuildOpt(), true); }
+function s3TogglePhysics() {
+  s3.physicsOn = !s3.physicsOn;
+  s3PhysBtnLabel();
+  s3.mc.setOption(s3BuildOpt(), true);
+}
+
+async function initScreen3() {
+  const st = document.getElementById('s3ChartStatus');
+  st.textContent='初始化…'; st.classList.add('show');
+  try {
+    s3.mc = echarts.init(document.getElementById('s3Main'), null, EC_INIT);
+    s3.lt = echarts.init(document.getElementById('s3LeftTop'));
+    s3.lb = echarts.init(document.getElementById('s3LeftBot'));
+    s3.rt = echarts.init(document.getElementById('s3RightTop'));
+    s3.wc = echarts.init(document.getElementById('s3WordCloud'));
+    s3PhysBtnLabel();
+    s3.mc.setOption(s3BuildOpt(), true);
+    s3UpdateSide();
+    st.classList.remove('show');
+    requestAnimationFrame(()=>{ s3.mc?.resize(); s3.lt?.resize(); s3.lb?.resize(); s3.rt?.resize(); s3.wc?.resize(); });
+  } catch(e) { st.textContent = e.message; console.error(e); }
+}
+
+/* ── BOOT ─────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', ()=>{ initScreen1().catch(e=>console.error(e)); });
+</script>
+</body>
+</html>

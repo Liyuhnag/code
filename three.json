@@ -1,0 +1,1326 @@
+{
+    "nodes": [
+        {
+            "name": "人才培养目标",
+            "symbolSize": 80,
+            "x": 400,
+            "y": 300,
+            "value": "人才培养目标节点",
+            "category": "人才培养目标",
+            "itemStyle": {
+                "color": "#9893ea"
+            }
+        },
+        {
+            "name": "内圈：“核心工作能力”",
+            "symbolSize": 50,
+            "x": 520.0,
+            "y": 300.0,
+            "value": "内圈：“核心工作能力”",
+            "category": "一级培养目标",
+            "itemStyle": {
+                "color": "#3fcb96"
+            }
+        },
+        {
+            "name": "中圈：“综合工作能力”",
+            "symbolSize": 50,
+            "x": 340.0,
+            "y": 403.92304845413264,
+            "value": "中圈：“综合工作能力”",
+            "category": "一级培养目标",
+            "itemStyle": {
+                "color": "#3fcb96"
+            }
+        },
+        {
+            "name": "外圈：“岗位工作能力”",
+            "symbolSize": 50,
+            "x": 339.99999999999994,
+            "y": 196.0769515458674,
+            "value": "外圈：“岗位工作能力”",
+            "category": "一级培养目标",
+            "itemStyle": {
+                "color": "#3fcb96"
+            }
+        },
+        {
+            "name": "装备工作能力",
+            "symbolSize": 80,
+            "x": 573.2050807568878,
+            "y": 400.0,
+            "value": "装备工作能力",
+            "category": "一级培养目标——工作能力",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "科学文化素养",
+            "symbolSize": 40,
+            "x": 400.0,
+            "y": 500.0,
+            "value": "科学文化素养",
+            "category": "一级培养目标——工作能力",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "政治工作能力",
+            "symbolSize": 40,
+            "x": 226.7949192431123,
+            "y": 400.00000000000006,
+            "value": "政治工作能力",
+            "category": "一级培养目标——工作能力",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "军事工作能力",
+            "symbolSize": 40,
+            "x": 226.79491924311225,
+            "y": 200.00000000000006,
+            "value": "军事工作能力",
+            "category": "一级培养目标——工作能力",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "身心健康能力",
+            "symbolSize": 40,
+            "x": 399.99999999999994,
+            "y": 100.0,
+            "value": "身心健康能力",
+            "category": "一级培养目标——工作能力",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "个人发展能力",
+            "symbolSize": 40,
+            "x": 573.2050807568877,
+            "y": 199.99999999999991,
+            "value": "个人发展能力",
+            "category": "一级培养目标——工作能力",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        },
+        {
+            "name": "装备保障管理知识",
+            "symbolSize": 60,
+            "x": 659.8076211353316,
+            "y": 450.0,
+            "value": "装备保障管理知识",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "组织实施装备工作的能力",
+            "symbolSize": 60,
+            "x": 624.8283665239192,
+            "y": 498.6257929025994,
+            "value": "组织实施装备工作的能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备操作维护能力",
+            "symbolSize": 60,
+            "x": 580.885914426136,
+            "y": 539.3330022421076,
+            "value": "装备操作维护能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备发展建设能力",
+            "symbolSize": 60,
+            "x": 529.7321117386944,
+            "y": 570.4987600411856,
+            "value": "装备发展建设能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "科学文化知识",
+            "symbolSize": 30,
+            "x": 184.79317273014323,
+            "y": 509.01201280414966,
+            "value": "科学文化知识",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "分析和创新能力",
+            "symbolSize": 30,
+            "x": 400.0,
+            "y": 600.0,
+            "value": "分析和创新能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "思想政治知识",
+            "symbolSize": 30,
+            "x": 115.57083423756256,
+            "y": 395.39418044977316,
+            "value": "思想政治知识",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "政治基础能力",
+            "symbolSize": 30,
+            "x": 102.28858288126895,
+            "y": 336.9852959587582,
+            "value": "政治基础能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "军事基础知识",
+            "symbolSize": 30,
+            "x": 270.26788826130564,
+            "y": 29.50123995881438,
+            "value": "军事基础知识",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "军事基础能力",
+            "symbolSize": 30,
+            "x": 326.59370085041644,
+            "y": 9.119414114379481,
+            "value": "军事基础能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "身心健康基础知识",
+            "symbolSize": 30,
+            "x": 399.99999999999994,
+            "y": 0.0,
+            "value": "身心健康基础知识",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "身心健康基础能力",
+            "symbolSize": 30,
+            "x": 459.60079923851833,
+            "y": 5.98002664762754,
+            "value": "身心健康基础能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "自我认知能力",
+            "symbolSize": 30,
+            "x": 697.7114171187311,
+            "y": 263.01470404124194,
+            "value": "自我认知能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        },
+        {
+            "name": "学习能力",
+            "symbolSize": 30,
+            "x": 699.1248537572048,
+            "y": 322.89807556828214,
+            "value": "学习能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        },
+        {
+            "name": "协作能力",
+            "symbolSize": 30,
+            "x": 688.6131264194405,
+            "y": 381.8685730814707,
+            "value": "协作能力",
+            "category": "二级培养目标",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        },
+        {
+                "name": "装备保障知识",
+            "symbolSize": 40,
+            "x": 684.1237614875404,
+            "y": 504.38612516061676,
+            "value": "装备保障知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备管理知识",
+            "symbolSize":40,
+            "x": 662.2997609445722,
+            "y": 531.7300917196993,
+            "value": "装备管理知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备法规知识",
+            "symbolSize": 40,
+            "x": 637.8549478950194,
+            "y": 556.7586878021027,
+            "value": "装备法规知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备业务知识",
+            "symbolSize": 40,
+            "x": 611.033566830492,
+            "y": 579.2218359491254,
+            "value": "装备业务知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备调配保障组织实施能力",
+            "symbolSize": 40,
+            "x": 582.1036081246168,
+            "y": 598.8950918098121,
+            "value": "装备调配保障组织实施能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备技术保障组织实施能力",
+            "symbolSize": 40,
+            "x": 551.3541303618101,
+            "y": 615.5818867147166,
+            "value": "装备技术保障组织实施能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备日常管理组织实施能力",
+            "symbolSize": 40,
+            "x": 519.0923721594519,
+            "y": 629.11549172507,
+            "value": "装备日常管理组织实施能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备结构原理知识",
+            "symbolSize": 40,
+            "x": 703.1088913245535,
+            "y": 475.0,
+            "value": "装备结构原理知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备操作能力",
+            "symbolSize": 40,
+            "x": 684.1237614875404,
+            "y": 504.38612516061676,
+            "value": "装备操作能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备维护能力",
+            "symbolSize": 40,
+            "x": 662.2997609445722,
+            "y": 531.7300917196993,
+            "value": "装备维护能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备运用能力",
+            "symbolSize": 40,
+            "x": 637.8549478950194,
+            "y": 556.7586878021027,
+            "value": "装备运用能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备发展规划知识",
+            "symbolSize": 40,
+            "x": 611.033566830492,
+            "y": 579.2218359491254,
+            "value": "装备发展规划知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "装备创新研究能力",
+            "symbolSize": 40,
+            "x": 582.1036081246168,
+            "y": 598.8950918098121,
+            "value": "装备创新研究能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "追踪装备发展能力",
+            "symbolSize": 40,
+            "x": 551.3541303618101,
+            "y": 615.5818867147166,
+            "value": "追踪装备发展能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF5252"
+            }
+        },
+        {
+            "name": "自然科学知识",
+            "symbolSize": 20,
+            "x": 174.5238094668081,
+            "y": 567.694765549571,
+            "value": "自然科学知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "人文科学知识",
+            "symbolSize": 20,
+            "x": 400.0,
+            "y": 650.0,
+            "value": "人文科学知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "公共工具性知识",
+            "symbolSize": 20,
+            "x": 365.05830417361017,
+            "y": 648.251457847309,
+            "value": "公共工具性知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "思维能力",
+            "symbolSize": 20,
+            "x": 330.4657342217286,
+            "y": 643.0233022444345,
+            "value": "思维能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "实践能力",
+            "symbolSize": 20,
+            "x": 296.5679276685312,
+            "y": 634.3677711939621,
+            "value": "实践能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "表达能力",
+            "symbolSize": 20,
+            "x": 263.7035801919724,
+            "y": 622.3713479010098,
+            "value": "表达能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "认知能力",
+            "symbolSize": 20,
+            "x": 232.20106148852898,
+            "y": 607.1538966616305,
+            "value": "认知能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "name": "党的政治理论知识",
+            "symbolSize": 20,
+            "x": 51.02100394992755,
+            "y": 273.28557850367093,
+            "value": "党的政治理论知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "军队政治工作理论知识",
+            "symbolSize": 20,
+            "x": 55.43143730735625,
+            "y": 238.57927382450103,
+            "value": "军队政治工作理论知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "其他政治理论",
+            "symbolSize": 20,
+            "x": 96.8911086754465,
+            "y": 475.0000000000001,
+            "value": "其他政治理论",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "法规政策",
+            "symbolSize": 20,
+            "x": 80.9345426860699,
+            "y": 443.8653326866923,
+            "value": "法规政策",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "政治鉴别能力",
+            "symbolSize": 20,
+            "x": 68.1659732771563,
+            "y": 411.29321052473534,
+            "value": "政治鉴别能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "政治践行能力",
+            "symbolSize": 20,
+            "x": 58.71297977351179,
+            "y": 377.60908339185966,
+            "value": "政治践行能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#2196F3"
+            }
+        },
+        {
+            "name": "军事共同基础知识",
+            "symbolSize": 20,
+            "x": 188.96643316950798,
+            "y": 20.778164050874636,
+            "value": "军事共同基础知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "军事体育知识",
+            "symbolSize": 20,
+            "x": 217.89639187538307,
+            "y": 1.1049081901879845,
+            "value": "军事体育知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "军事理论知识",
+            "symbolSize": 20,
+            "x": 248.64586963818988,
+            "y": -15.581886714716575,
+            "value": "军事理论知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "技战术基础知识",
+            "symbolSize": 20,
+            "x": 280.90762784054795,
+            "y": -29.115491725069887,
+            "value": "技战术基础知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "军事基本技能",
+            "symbolSize": 20,
+            "x": 96.89110867544639,
+            "y": 125.00000000000009,
+            "value": "军事基本技能",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "科学带兵能力",
+            "symbolSize": 20,
+            "x": 115.87623851245968,
+            "y": 95.61387483938324,
+            "value": "科学带兵能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FFC107"
+            }
+        },
+        {
+            "name": "体育运动知识",
+            "symbolSize": 20,
+            "x": 469.53426577827145,
+            "y": -43.02330224443455,
+            "value": "体育运动知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "卫生健康知识",
+            "symbolSize": 20,
+            "x": 503.4320723314687,
+            "y": -34.36777119396214,
+            "value": "卫生健康知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "心理健康知识",
+            "symbolSize": 20,
+            "x": 536.2964198080277,
+            "y": -22.371347901009756,
+            "value": "心理健康知识",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "体育运动技能",
+            "symbolSize": 20,
+            "x": 567.798938511471,
+            "y": -7.153896661630483,
+            "value": "体育运动技能",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "防护救护能力",
+            "symbolSize": 20,
+            "x": 597.6248656882622,
+            "y": 11.132534781612492,
+            "value": "防护救护能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "心理调适能力",
+            "symbolSize": 20,
+            "x": 625.4761905331918,
+            "y": 32.305234450429055,
+            "value": "心理调适能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "name": "自我意识能力",
+            "symbolSize": 20,
+            "x": 703.1088913245535,
+            "y": 124.99999999999986,
+            "value": "自我意识能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        },
+        {
+            "name": "自我评价能力",
+            "symbolSize": 20,
+            "x": 719.06545731393,
+            "y": 156.13466731330752,
+            "value": "自我评价能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        },
+        {
+            "name": "自主学习能力",
+            "symbolSize": 20,
+            "x": 731.8340267228436,
+            "y": 188.70678947526457,
+            "value": "自主学习能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        },
+        {
+            "name": "团队协作能力",
+            "symbolSize": 20,
+            "x": 741.2870202264883,
+            "y": 222.3909166081403,
+            "value": "团队协作能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        },
+        {
+            "name": "领导能力",
+            "symbolSize": 20,
+            "x": 747.3299866385196,
+            "y": 256.8504880481156,
+            "value": "领导能力",
+            "category": "三级培养目标",
+            "itemStyle": {
+                "color": "#FF9800"
+            }
+        }
+    ],
+    "links": [
+        {
+            "source": 0,
+            "target": 1,
+            "lineStyle": {
+                "width": 2,
+                "color": "#999999"
+            }
+        },
+        {
+            "source": 0,
+            "target": 2,
+            "lineStyle": {
+                "width": 2,
+                "color": "#999999"
+            }
+        },
+        {
+            "source": 0,
+            "target": 3,
+            "lineStyle": {
+                "width": 2,
+                "color": "#999999"
+            }
+        },
+        {
+            "source": 1,
+            "target": 4,
+            "lineStyle": {
+                "width": 2,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 2,
+            "target": 5,
+            "lineStyle": {
+                "width": 2,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 2,
+            "target": 6,
+            "lineStyle": {
+                "width": 2,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 2,
+            "target": 7,
+            "lineStyle": {
+                "width": 2,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 3,
+            "target": 8,
+            "lineStyle": {
+                "width": 2,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 3,
+            "target": 9,
+            "lineStyle": {
+                "width": 2,
+                "color": "#FF9800"
+            }
+        },
+        {
+            "source": 4,
+            "target": 10,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 4,
+            "target": 11,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 4,
+            "target": 12,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 4,
+            "target": 13,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 5,
+            "target": 14,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 5,
+            "target": 15,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 6,
+            "target": 16,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 6,
+            "target": 17,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 7,
+            "target": 18,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 7,
+            "target": 19,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 8,
+            "target": 20,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 8,
+            "target": 21,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 9,
+            "target": 22,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FF9800"
+            }
+        },
+        {
+            "source": 9,
+            "target": 23,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FF9800"
+            }
+        },
+        {
+            "source": 9,
+            "target": 24,
+            "lineStyle": {
+                "width": 1.5,
+                "color": "#FF9800"
+            }
+        },
+        {
+            "source": 10,
+            "target": 25,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 10,
+            "target": 26,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 10,
+            "target": 27,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 10,
+            "target": 28,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 11,
+            "target": 29,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 11,
+            "target": 30,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 11,
+            "target": 31,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 12,
+            "target": 32,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 12,
+            "target": 33,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 12,
+            "target": 34,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 12,
+            "target": 35,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 13,
+            "target": 36,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 13,
+            "target": 37,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 13,
+            "target": 38,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF5252"
+            }
+        },
+        {
+            "source": 14,
+            "target": 39,
+            "lineStyle": {
+                "width": 1,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 14,
+            "target": 40,
+            "lineStyle": {
+                "width": 1,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 14,
+            "target": 41,
+            "lineStyle": {
+                "width": 1,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 15,
+            "target": 42,
+            "lineStyle": {
+                "width": 1,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 15,
+            "target": 43,
+            "lineStyle": {
+                "width": 1,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 15,
+            "target": 44,
+            "lineStyle": {
+                "width": 1,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 15,
+            "target": 45,
+            "lineStyle": {
+                "width": 1,
+                "color": "#4CAF50"
+            }
+        },
+        {
+            "source": 16,
+            "target": 46,
+            "lineStyle": {
+                "width": 1,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 16,
+            "target": 47,
+            "lineStyle": {
+                "width": 1,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 16,
+            "target": 48,
+            "lineStyle": {
+                "width": 1,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 16,
+            "target": 49,
+            "lineStyle": {
+                "width": 1,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 17,
+            "target": 50,
+            "lineStyle": {
+                "width": 1,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 17,
+            "target": 51,
+            "lineStyle": {
+                "width": 1,
+                "color": "#2196F3"
+            }
+        },
+        {
+            "source": 18,
+            "target": 52,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 18,
+            "target": 53,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 18,
+            "target": 54,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 18,
+            "target": 55,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 19,
+            "target": 56,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 19,
+            "target": 57,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FFC107"
+            }
+        },
+        {
+            "source": 20,
+            "target": 58,
+            "lineStyle": {
+                "width": 1,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 20,
+            "target": 59,
+            "lineStyle": {
+                "width": 1,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 20,
+            "target": 60,
+            "lineStyle": {
+                "width": 1,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 21,
+            "target": 61,
+            "lineStyle": {
+                "width": 1,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 21,
+            "target": 62,
+            "lineStyle": {
+                "width": 1,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 21,
+            "target": 63,
+            "lineStyle": {
+                "width": 1,
+                "color": "#9C27B0"
+            }
+        },
+        {
+            "source": 22,
+            "target": 64,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF9800"
+            }
+        },
+        {
+            "source": 22,
+            "target": 65,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF9800"
+            }
+        },
+        {
+            "source": 23,
+            "target": 66,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF9800"
+            }
+        },
+        {
+            "source": 24,
+            "target": 67,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF9800"
+            }
+        },
+        {
+            "source": 24,
+            "target": 68,
+            "lineStyle": {
+                "width": 1,
+                "color": "#FF9800"
+            }
+        }
+    ],
+    "categories": [
+        {
+            "name": "人才培养目标"
+        },
+        {
+            "name": "一级培养目标"
+        },
+        {
+            "name": "一级培养目标——工作能力"
+        },
+        {
+            "name": "二级培养目标"
+        },
+        {
+            "name": "三级培养目标"
+        }
+    ]
+}
